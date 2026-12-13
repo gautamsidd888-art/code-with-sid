@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Free Tools | Code With Sid</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        h1 {
+            color: #60a5fa;
+        }
+
+        .calculator {
+            background: #1e2c42;
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 7px;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        #result {
+            color: #60a5fa;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #60a5fa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Code With Sid</h1>
+
+    <p>Free Online Tools for Everyone</p>
+
+    <div class="calculator">
+
+        <h2>Percentage Calculator</h2>
+
+        <input
+            type="number"
+            id="obtained"
+            placeholder="Obtained Marks">
+
+        <input
+            type="number"
+            id="total"
+            placeholder="Total Marks">
+
+        <br>
+
+        <button onclick="calculatePercentage()">
+            Calculate
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <a href="index.html">Back to Home</a>
+
+    <script>
+
+        function calculatePercentage() {
+
+            let obtained =
+                Number(document.getElementById("obtained").value);
+
+            let total =
+                Number(document.getElementById("total").value);
+
+            let result =
+                document.getElementById("result");
+
+            if (
+                document.getElementById("obtained").value === "" ||
+                document.getElementById("total").value === "" ||
+                obtained < 0 ||
+                total <= 0 ||
+                obtained > total
+            ) {
+                result.innerText = "Please enter valid marks.";
+                return;
+            }
+
+            let percentage = (obtained / total) * 100;
+
+            result.innerText =
+                "Your Percentage: " + percentage.toFixed(2) + "%";
+        }
+
+    </script>
+
+</body>
+</html>
